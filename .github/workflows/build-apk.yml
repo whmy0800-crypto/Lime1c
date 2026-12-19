@@ -39,9 +39,6 @@ jobs:
         run: |
           set -e
           if [ ! -f "./gradlew" ]; then
-            curl -sSL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle.zip
-            unzip -q /tmp/gradle.zip -d /opt/gradle
-            export PATH="/opt/gradle/gradle-8.9/bin:$PATH"
             gradle wrapper --gradle-version 8.9 --distribution-type bin
             chmod +x gradlew
           fi
