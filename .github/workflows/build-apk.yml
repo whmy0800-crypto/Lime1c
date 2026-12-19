@@ -28,6 +28,18 @@ jobs:
           yes | sdkmanager --licenses > /dev/null
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
 
+      - name: Ensure Gradle Wrapper exists
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            if ! command -v gradle >/dev/null 2>&1; then
+              curl -sSL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle.zip
+              unzip -q /tmp/gradle.zip -d /opt/gradle
+              export PATH="/opt/gradle/gradle-8.9/bin:$PATH"
+            fi
+            gradle wrapper --gradle-version 8.9 --distribution-type bin
+            chmod +x gradlew
+          fi
+
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --no-daemon
 
